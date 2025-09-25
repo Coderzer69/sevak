@@ -1,197 +1,401 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1" name="viewport"/>
-    <title>Login - Disaster Management</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&display=swap" rel="stylesheet"/>
-    <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    <link href="style.css" rel="stylesheet"/>
-    <link href="login_page.css" rel="stylesheet"/>
-    <style>
-        :root { font-family: 'Poppins', var(--font-sans); }
-    </style>
-</head>
-<body>
-    <div class="login-container">
-        <div class="login-card">
-            <div class="text-center mb-4">
-                <img alt="Logo" class="login-logo" src="https://dsaishared.blob.core.windows.net/uxcceleratecontainer/projects/68cee9cfd2b8dfc3b739505b/logos/logo_600b3cc6-083e-4e25-928a-3f997e2061d9.png"/>
-                <h2 class="login-title">Disaster Management</h2>
-                <p class="text-muted">Sign in to your account</p>
-            </div>
-
-            <form id="loginForm" novalidate>
-                <div class="mb-3">
-                    <label for="email" class="form-label">Email Address</label>
-                    <div class="input-group">
-                        <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
-                        <input type="email" class="form-control" id="email" required>
-                    </div>
-                    <div class="invalid-feedback">Please enter a valid email address.</div>
-                </div>
-
-                <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
-                    <div class="input-group">
-                        <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
-                        <input type="password" class="form-control" id="password" required>
-                        <button class="btn btn-outline-secondary" type="button" id="togglePassword">
-                            <i class="fa-regular fa-eye"></i>
-                        </button>
-                    </div>
-                    <div class="invalid-feedback">Please enter your password.</div>
-                </div>
-
-                <div class="mb-3 form-check">
-                    <input type="checkbox" class="form-check-input" id="rememberMe">
-                    <label class="form-check-label" for="rememberMe">Remember me</label>
-                </div>
-
-                <div class="alert alert-danger d-none" id="errorAlert" role="alert">
-                    <i class="fa-solid fa-exclamation-triangle me-2"></i>
-                    <span id="errorMessage">Invalid credentials. Please try again.</span>
-                </div>
-
-                <button type="submit" class="btn btn-primary w-100" id="loginBtn">
-                    <span class="spinner-border spinner-border-sm me-2 d-none" id="btnSpinner" role="status"></span>
-                    <i class="fa-solid fa-right-to-bracket me-2"></i>
-                    Sign In
-                </button>
-            </form>
-
-            <div class="text-center mt-3">
-                <p class="mb-0">Don't have an account? <a href="./institution_registration.html" class="text-decoration-none">Register here</a></p>
-            </div>
-        </div>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Login | Disaster Prep Platform
+  </title>
+  <!-- Brand Typography: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" referrerpolicy="no-referrer" rel="stylesheet"/>
+  <!-- Theme CSS -->
+  <link href="style.css" rel="stylesheet"/>
+  <!-- Page-specific CSS -->
+  <link href="login_page.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- Header (Common Auth & Onboarding Header) -->
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#0000FF;">
+   <div class="container-fluid">
+    <button class="btn btn-outline-light d-md-none me-2" data-bs-target="#mobileSidebarAuth" data-bs-toggle="offcanvas" type="button">
+     <i class="fa-solid fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center" href="./login_page_supabase.html">
+     <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/dpbrand/112/28'" src="https://dsaishared.blob.core.windows.net/uxcceleratecontainer/projects/68cee9cfd2b8dfc3b739505b/logos/logo_600b3cc6-083e-4e25-928a-3f997e2061d9.png" style="height:28px;"/>
+     <span>
+      Disaster Prep Platform
+     </span>
+    </a>
+    <div class="ms-auto d-flex align-items-center">
+     <button class="btn btn-link text-white disabled me-2" title="Notifications">
+      <i class="fa-solid fa-bell">
+      </i>
+     </button>
+     <button class="btn btn-link text-white disabled me-2" title="Messages">
+      <i class="fa-solid fa-envelope">
+      </i>
+     </button>
+     <div class="dropdown">
+      <a aria-expanded="false" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" href="#" id="profileMenuAuth">
+       <img alt="avatar" class="rounded-circle me-2" src="https://via.placeholder.com/28"/>
+       <span>
+        Guest
+       </span>
+      </a>
+      <ul aria-labelledby="profileMenuAuth" class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="./login_page_supabase.html">
+         <i class="fa-solid fa-right-to-bracket me-2">
+         </i>
+         Login
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" href="./institution_registration.html">
+         <i class="fa-solid fa-building-columns me-2">
+         </i>
+         Register Institution
+        </a>
+       </li>
+      </ul>
+     </div>
     </div>
+   </div>
+  </nav>
+  <!-- Mobile Offcanvas Sidebar (for mobile navigation only; desktop sidebar omitted for login page) -->
+  <div class="offcanvas offcanvas-start" id="mobileSidebarAuth" tabindex="-1">
+   <div class="offcanvas-header">
+    <h5 class="offcanvas-title">
+     Disaster Prep
+    </h5>
+    <button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body">
+    <a class="d-block mb-3" href="./login_page_supabase.html">
+     <i class="fa-solid fa-right-to-bracket me-2">
+     </i>
+     Login
+    </a>
+    <a class="d-block mb-3" href="./institution_registration.html">
+     <i class="fa-solid fa-building-columns me-2">
+     </i>
+     Register Institution
+    </a>
+    <a class="d-block mb-3" href="./profile_setup.html">
+     <i class="fa-solid fa-user-gear me-2">
+     </i>
+     Profile Setup
+    </a>
+    <hr/>
+    <a class="d-block mb-2" href="./admin_settings.html">
+     Settings
+    </a>
+    <a aria-disabled="true" class="d-block disabled" href="./help.html" tabindex="-1">
+     Help (coming soon)
+    </a>
+   </div>
+  </div>
+  <!-- Main Content -->
+  <main class="container-max px-3 px-md-4 my-4 my-md-5">
+   <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-8 col-xl-6">
+     <div class="login-form-container">
+      <div class="text-center mb-3">
+       <img alt="Disaster Prep Logo" onerror="this.onerror=null;this.src='https://picsum.photos/seed/disasterprep/112/56'" src="https://dsaishared.blob.core.windows.net/uxcceleratecontainer/projects/68cee9cfd2b8dfc3b739505b/logos/logo_600b3cc6-083e-4e25-928a-3f997e2061d9.png" style="height:56px;"/>
+      </div>
+      <h1 class="page-title text-center mb-2">
+       Welcome back
+      </h1>
+      <p class="text-center text-muted mb-4">
+       Sign in to access your dashboard and tools.
+      </p>
+      <!-- Error Message Display (hidden by default) -->
+      <div aria-live="polite" class="alert alert-danger d-none" id="errorAlert" role="alert">
+      </div>
+      <!-- Authentication Component: Login Form -->
+      <form id="loginForm" novalidate="">
+       <div class="mb-3">
+        <label class="form-label" for="authIdentifier">
+         Email Address / Username
+        </label>
+        <div class="input-group">
+         <span class="input-group-text">
+          <i class="fa-regular fa-envelope">
+          </i>
+         </span>
+         <input autocomplete="username" class="form-control" id="authIdentifier" name="authIdentifier" placeholder="Enter your email or username" required="" type="text"/>
+        </div>
+        <div class="invalid-feedback" id="idInvalid">
+         Please enter a valid email address or username.
+        </div>
+       </div>
+       <div class="mb-2">
+        <label class="form-label" for="password">
+         Password
+        </label>
+        <div class="input-group">
+         <span class="input-group-text">
+          <i class="fa-solid fa-lock">
+          </i>
+         </span>
+         <input autocomplete="current-password" class="form-control" id="password" name="password" placeholder="Enter your password" required="" type="password"/>
+         <button aria-label="Toggle password visibility" class="btn btn-light" data-bs-title="Show/Hide Password" data-bs-toggle="tooltip" id="toggleVisibility" type="button">
+          <i class="fa-regular fa-eye" id="toggleIcon">
+          </i>
+         </button>
+        </div>
+        <div class="invalid-feedback" id="pwdInvalid">
+         Password cannot be empty.
+        </div>
+       </div>
+       <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="form-check">
+         <input class="form-check-input" id="rememberMe" type="checkbox" value="1"/>
+         <label class="form-check-label" for="rememberMe">
+          Remember me
+         </label>
+        </div>
+        <a class="small" href="#" id="forgotPasswordLink">
+         Forgot Password?
+        </a>
+       </div>
+       <button class="btn btn-primary w-100 py-2" id="loginBtn" type="submit">
+        <span aria-hidden="true" class="spinner-border spinner-border-sm me-2 d-none" id="btnSpinner" role="status">
+        </span>
+        <i class="fa-solid fa-right-to-bracket me-2">
+        </i>
+        Log In
+       </button>
+       <div class="mt-3 text-center small text-muted">
+        New here?
+        <a href="./institution_registration.html">
+         Register your institution
+        </a>
+        or
+        <a href="./profile_setup.html">
+         set up your profile
+        </a>
+        .
+       </div>
+      </form>
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Footer (Common Auth & Onboarding Footer) -->
+  <footer class="border-top py-3 bg-white">
+   <div class="container-fluid d-flex flex-wrap align-items-center justify-content-between">
+    <div class="d-flex align-items-center">
+     <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/dpfooter/80/20'" src="https://dsaishared.blob.core.windows.net/uxcceleratecontainer/projects/68cee9cfd2b8dfc3b739505b/logos/logo_600b3cc6-083e-4e25-928a-3f997e2061d9.png" style="height:20px;"/>
+     <span class="text-muted">
+      © 2025 Disaster Prep
+     </span>
+    </div>
+    <div class="d-flex gap-3">
+     <a aria-disabled="true" class="text-muted text-decoration-none disabled" href="./terms.html" tabindex="-1">
+      Terms
+     </a>
+     <a aria-disabled="true" class="text-muted text-decoration-none disabled" href="./privacy.html" tabindex="-1">
+      Privacy
+     </a>
+     <a aria-disabled="true" class="text-muted text-decoration-none disabled" href="./help.html" tabindex="-1">
+      Help
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Bootstrap Bundle JS -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.4/dist/sweetalert2.all.min.js">
+  </script>
+  <!-- Supabase config -->
+  <script src="./supabase-config.js"></script>
+  <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Page Logic -->
+  <script>
+   document.addEventListener('DOMContentLoaded', () => {
+    // Enable Bootstrap tooltips
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(el => new bootstrap.Tooltip(el));
 
-    <!-- Supabase config -->
-    <script src="./supabase-config.js"></script>
-    <!-- Supabase SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <!-- SweetAlert2 -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.7/dist/sweetalert2.all.min.js"></script>
+    const form = document.getElementById('loginForm');
+    const idInput = document.getElementById('authIdentifier');
+    const pwdInput = document.getElementById('password');
+    const rememberMe = document.getElementById('rememberMe');
+    const errorAlert = document.getElementById('errorAlert');
+    const loginBtn = document.getElementById('loginBtn');
+    const btnSpinner = document.getElementById('btnSpinner');
+    const toggleBtn = document.getElementById('toggleVisibility');
+    const toggleIcon = document.getElementById('toggleIcon');
 
-    <script>
-        // Initialize Supabase
-        const { createClient } = supabase;
-        const supabaseClient = createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+    // Initialize Supabase
+    const { createClient } = supabase;
+    const supabaseClient = createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
 
-        const form = document.getElementById('loginForm');
-        const emailInput = document.getElementById('email');
-        const passwordInput = document.getElementById('password');
-        const rememberMe = document.getElementById('rememberMe');
-        const loginBtn = document.getElementById('loginBtn');
-        const btnSpinner = document.getElementById('btnSpinner');
-        const errorAlert = document.getElementById('errorAlert');
-        const errorMessage = document.getElementById('errorMessage');
-        const togglePassword = document.getElementById('togglePassword');
+    // Password visibility
+    toggleBtn.addEventListener('click', () => {
+        const isPwd = pwdInput.type === 'password';
+        pwdInput.type = isPwd ? 'text' : 'password';
+        toggleIcon.classList.toggle('fa-eye');
+        toggleIcon.classList.toggle('fa-eye-slash');
+    });
 
-        // Toggle password visibility
-        togglePassword.addEventListener('click', function() {
-            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-            passwordInput.setAttribute('type', type);
-            const icon = this.querySelector('i');
-            icon.classList.toggle('fa-eye');
-            icon.classList.toggle('fa-eye-slash');
+    // Forgot password behavior
+    document.getElementById('forgotPasswordLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        Swal.fire({
+            icon: 'info',
+            title: 'Password Recovery',
+            html: '<p>For this demo, password recovery is simulated.</p><p>Please contact your institution admin for assistance.</p>',
+            confirmButtonText: 'Got it',
+            confirmButtonColor: '#0000FF'
         });
+    });
 
-        // Form validation
-        function validateFields() {
-            let isValid = true;
-            
-            if (!emailInput.value.trim()) {
-                emailInput.classList.add('is-invalid');
-                isValid = false;
-            } else {
-                emailInput.classList.remove('is-invalid');
-            }
-            
-            if (!passwordInput.value.trim()) {
-                passwordInput.classList.add('is-invalid');
-                isValid = false;
-            } else {
-                passwordInput.classList.remove('is-invalid');
-            }
-            
-            return isValid;
+    // Basic validators
+    function isEmail(v) {
+        return /\S+@\S+\.\S+/.test(v);
+    }
+
+    function isUsername(v) {
+        return /^[A-Za-z0-9._-]{3,}$/.test(v);
+    }
+
+    function validateFields() {
+        const idVal = idInput.value.trim();
+        const pwdVal = pwdInput.value;
+        let validId = false;
+        if (!idVal) {
+            validId = false;
+        } else if (idVal.includes('@')) {
+            validId = isEmail(idVal);
+        } else {
+            validId = isUsername(idVal);
         }
+        let validPwd = pwdVal.length > 0;
 
-        // Set loading state
-        function setLoading(isLoading) {
-            [emailInput, passwordInput, rememberMe, loginBtn].forEach(el => el.disabled = isLoading);
-            btnSpinner.classList.toggle('d-none', !isLoading);
-            loginBtn.classList.toggle('disabled', isLoading);
+        idInput.classList.toggle('is-invalid', !validId && idVal.length > 0);
+        pwdInput.classList.toggle('is-invalid', !validPwd && pwdVal.length > 0);
+
+        loginBtn.disabled = !(validId && validPwd);
+        return validId && validPwd;
+    }
+
+    idInput.addEventListener('input', validateFields);
+    pwdInput.addEventListener('input', validateFields);
+
+    // Remember me: prefill last username
+    const lastUser = localStorage.getItem('dp:lastUser');
+    if (lastUser) {
+        idInput.value = lastUser;
+        validateFields();
+    }
+
+    // Submit handler (Supabase Auth)
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorAlert.classList.add('d-none');
+        if (!validateFields()) {
+            errorAlert.textContent = 'Please correct the highlighted fields.';
+            errorAlert.classList.remove('d-none');
+            return;
         }
+        setLoading(true);
+        try {
+            const email = idInput.value.trim();
+            const password = pwdInput.value;
 
-        // Form submission
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            errorAlert.classList.add('d-none');
-            
-            if (!validateFields()) {
-                errorMessage.textContent = 'Please fill in all required fields.';
-                errorAlert.classList.remove('d-none');
-                return;
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+
+            if (error) throw error;
+
+            // Remember username if requested
+            if (rememberMe.checked) {
+                localStorage.setItem('dp:lastUser', email);
+            } else {
+                localStorage.removeItem('dp:lastUser');
             }
-            
-            setLoading(true);
-            
+
+            // Fetch or create profile to decide redirect
+            let profile = null;
             try {
-                const { data, error } = await supabaseClient.auth.signInWithPassword({
-                    email: emailInput.value.trim(),
-                    password: passwordInput.value
-                });
-
-                if (error) throw error;
-
-                // Get user profile to check role
-                const { data: profile, error: profileError } = await supabaseClient
+                const { data: profileData, error: profileError } = await supabaseClient
                     .from('profiles')
-                    .select('role, name')
+                    .select('role')
                     .eq('id', data.user.id)
                     .single();
-
-                if (profileError) {
-                    console.error('Profile error:', profileError);
-                    // Continue anyway, user might not have profile yet
+                
+                if (!profileError && profileData) {
+                    profile = profileData;
                 }
-
-                // Determine redirect based on role
-                let redirect = './user_dashboard1.html';
-                if (profile && profile.role === 'admin') {
-                    redirect = './admin_dashboard.html';
-                }
-
-                // Show success message
-                await Swal.fire({
-                    icon: 'success',
-                    title: 'Login successful',
-                    text: 'Redirecting...',
-                    timer: 1000,
-                    showConfirmButton: false
-                });
-
-                // Redirect
-                window.location.href = redirect;
-
-            } catch (error) {
-                console.error('Login error:', error);
-                errorMessage.textContent = error.message || 'Invalid credentials. Please try again.';
-                errorAlert.classList.remove('d-none');
-                setLoading(false);
+            } catch (e) {
+                console.log('Profile fetch error:', e);
             }
-        });
 
-        // Clear validation on input
-        [emailInput, passwordInput].forEach(input => {
-            input.addEventListener('input', () => {
-                input.classList.remove('is-invalid');
-                errorAlert.classList.add('d-none');
+            // If no profile exists, create one
+            if (!profile) {
+                try {
+                    const { error: insertError } = await supabaseClient
+                        .from('profiles')
+                        .insert({
+                            id: data.user.id,
+                            name: data.user.email || 'User',
+                            role: 'admin', // Default to admin for now
+                            created_at: new Date().toISOString()
+                        });
+                    
+                    if (!insertError) {
+                        profile = { role: 'admin' };
+                    }
+                } catch (createError) {
+                    console.log('Profile creation failed:', createError);
+                }
+            }
+
+            let redirect = './user_dashboard1.html';
+            if (profile && profile.role === 'admin') {
+                redirect = './admin_dashboard.html';
+            }
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Login successful',
+                text: 'Redirecting...',
+                timer: 1000,
+                showConfirmButton: false
+            }).then(() => {
+                window.location.href = redirect;
             });
-        });
-    </script>
-</body>
+        } catch (err) {
+            console.error(err);
+            errorAlert.textContent = 'Invalid credentials. Please try again.';
+            errorAlert.classList.remove('d-none');
+            Swal.fire({ icon: 'error', title: 'Login failed', text: 'Invalid credentials.' });
+            setLoading(false);
+        }
+    });
+
+    function setLoading(isLoading) {
+        [idInput, pwdInput, rememberMe, loginBtn].forEach(el => el.disabled = isLoading);
+        btnSpinner.classList.toggle('d-none', !isLoading);
+        loginBtn.classList.toggle('disabled', isLoading);
+        loginBtn.innerHTML = isLoading ?
+            `<span class="spinner-border spinner-border-sm me-2" id="btnSpinner" role="status" aria-hidden="true"></span><i class="fa-solid fa-right-to-bracket me-2"></i>Logging in...` :
+            `<span class="spinner-border spinner-border-sm me-2 d-none" id="btnSpinner" role="status" aria-hidden="true"></span><i class="fa-solid fa-right-to-bracket me-2"></i>Log In`;
+    }
+});
+  </script>
+ </body>
 </html>

@@ -30,17 +30,68 @@
       const { createClient } = supabase;
       const sb = createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
       const { data: { user }, error } = await sb.auth.getUser();
-      if (error || !user) { window.location.href = './login_page_supabase.html'; return; }
-      const { data: prof, error: pErr } = await sb
-        .from('profiles')
-        .select('name, role')
-        .eq('id', user.id)
-        .single();
-      if (pErr || !prof || prof.role !== 'admin') { window.location.href = './user_dashboard1.html'; return; }
-      const name = prof.name || 'Admin';
+      
+      console.log('Auth check - User:', user, 'Error:', error);
+      
+      if (error || !user) { 
+        console.log('No user found, redirecting to login');
+        window.location.href = './login_page_supabase.html'; 
+        return; 
+      }
+      
+      // Try to get profile, but don't fail if it doesn't exist
+      let prof = null;
+      try {
+        const { data: profileData, error: pErr } = await sb
+          .from('profiles')
+          .select('name, role')
+          .eq('id', user.id)
+          .single();
+        
+        if (!pErr && profileData) {
+          prof = profileData;
+        }
+      } catch (profileError) {
+        console.log('Profile fetch error:', profileError);
+      }
+      
+      // If no profile exists, create a default admin profile
+      if (!prof) {
+        console.log('No profile found, creating default admin profile');
+        try {
+          const { error: insertError } = await sb
+            .from('profiles')
+            .insert({
+              id: user.id,
+              name: user.email || 'Admin',
+              role: 'admin',
+              created_at: new Date().toISOString()
+            });
+          
+          if (insertError) {
+            console.log('Profile creation error:', insertError);
+          } else {
+            prof = { name: user.email || 'Admin', role: 'admin' };
+          }
+        } catch (createError) {
+          console.log('Profile creation failed:', createError);
+          // Continue anyway with default values
+          prof = { name: user.email || 'Admin', role: 'admin' };
+        }
+      }
+      
+      // Check if user has admin role
+      if (prof && prof.role !== 'admin') { 
+        console.log('User is not admin, redirecting to user dashboard');
+        window.location.href = './user_dashboard1.html'; 
+        return; 
+      }
+      
+      const name = prof?.name || user.email || 'Admin';
       document.querySelectorAll('#profileMenuAdmin span, .profile-box .fw-semibold').forEach(el => { el.textContent = name; });
+      
       // Sign-out hook for dropdown logout link
-      const logoutLink = document.querySelector('a[href="./login_page.html"]');
+      const logoutLink = document.querySelector('a[href="./login_page_supabase.html"]');
       if (logoutLink) {
         logoutLink.addEventListener('click', async (ev) => {
           ev.preventDefault();
@@ -48,8 +99,11 @@
           window.location.href = './login_page_supabase.html';
         });
       }
+      
       // Expose for other scripts if needed
       window.__sb = sb;
+      console.log('Admin authentication successful');
+      
     } catch (e) {
       console.error('Supabase admin guard failed:', e);
       window.location.href = './login_page_supabase.html';

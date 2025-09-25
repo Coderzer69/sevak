@@ -91,7 +91,7 @@
         <hr class="dropdown-divider"/>
        </li>
        <li>
-        <a class="dropdown-item" href="./login_page.html">
+        <a class="dropdown-item" href="./login_page_supabase.html">
          <i class="fa-solid fa-right-from-bracket me-2">
          </i>
          Logout
@@ -595,13 +595,13 @@
        
        if (authError) {
          console.log('Auth error:', authError);
-         window.location.href = './login_page.html';
+         window.location.href = './login_page_supabase.html';
          return;
        }
        
        if (!user) {
          console.log('No user found, redirecting to login');
-         window.location.href = './login_page.html';
+         window.location.href = './login_page_supabase.html';
          return;
        }
        
@@ -616,7 +616,7 @@
        
        if (profileError) {
          console.log('Profile error:', profileError);
-         window.location.href = './login_page.html';
+         window.location.href = './login_page_supabase.html';
          return;
        }
        

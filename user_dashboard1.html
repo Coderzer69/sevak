@@ -84,7 +84,7 @@
       const sideName = document.getElementById('sidebarUserName'); if (sideName) sideName.textContent = displayName;
       const emName = document.getElementById('emUserName'); if (emName) emName.textContent = displayName;
       // Logout link -> Supabase signOut
-      const logoutLink = document.querySelector('a[href="./login_page.html"]');
+      const logoutLink = document.querySelector('a[href="./login_page_supabase.html"]');
       if (logoutLink) {
         logoutLink.setAttribute('href', './login_page_supabase.html');
         logoutLink.addEventListener('click', async (ev) => {
@@ -159,7 +159,7 @@
         <hr class="dropdown-divider"/>
        </li>
        <li>
-        <a class="dropdown-item" href="./login_page.html">
+        <a class="dropdown-item" href="./login_page_supabase.html">
          <i class="fa-solid fa-right-from-bracket me-2">
          </i>
          Logout

@@ -32,14 +32,6 @@
      </span>
     </a>
     <div class="ms-auto d-flex align-items-center">
-     <div aria-label="Language" class="btn-group me-2" role="group">
-      <button class="btn btn-light btn-sm">
-       EN
-      </button>
-      <button class="btn btn-outline-light btn-sm">
-       HI
-      </button>
-     </div>
      <button class="btn btn-link text-white disabled me-2" title="Notifications">
       <i class="fa-solid fa-bell">
       </i>
@@ -193,68 +185,6 @@
        </div>
       </form>
      </div>
-     <!-- Demo Accounts / Test Credentials -->
-     <div class="app-card mt-4">
-      <div class="card-header">
-       <div class="d-flex align-items-center gap-2">
-        <i class="fa-solid fa-id-badge text-primary">
-        </i>
-        <span class="widget-title">
-         Demo Accounts for Testing
-        </span>
-       </div>
-       <div class="d-flex align-items-center gap-2">
-        <div class="input-group input-group-sm" style="width:240px;">
-         <span class="input-group-text">
-          <i class="fa-solid fa-magnifying-glass">
-          </i>
-         </span>
-         <input class="form-control" id="credSearch" placeholder="Filter by role, email..." type="text"/>
-        </div>
-        <button class="btn btn-light btn-sm" id="sortRole" type="button">
-         <i class="fa-solid fa-arrow-down-a-z me-1">
-         </i>
-         Sort by Role
-        </button>
-       </div>
-      </div>
-      <div class="card-body">
-       <div class="table-responsive">
-        <table class="table table-theme align-middle" id="credentialsTable">
-         <thead>
-          <tr>
-           <th class="sortable" data-key="role" scope="col">
-            Role
-           </th>
-           <th scope="col">
-            Username
-           </th>
-           <th scope="col">
-            Password
-           </th>
-           <th scope="col">
-            Redirect Page
-           </th>
-           <th class="text-end" scope="col">
-            Actions
-           </th>
-          </tr>
-         </thead>
-         <tbody id="credTbody">
-          <!-- Rows will be injected by JS for easier sorting/filtering -->
-         </tbody>
-        </table>
-       </div>
-       <div class="d-flex justify-content-between align-items-center mt-2 small text-muted">
-        <span id="credCount">
-         Showing 0 of 0
-        </span>
-        <span>
-         Tip: Click "Use" to autofill the login form.
-        </span>
-       </div>
-      </div>
-     </div>
     </div>
    </div>
   </main>
@@ -320,131 +250,6 @@
     const toggleBtn = document.getElementById('toggleVisibility');
     const toggleIcon = document.getElementById('toggleIcon');
 
-    // Demo accounts
-    const demoUsers = [{
-        role: 'Student',
-        username: 'student@example.com',
-        password: 'Student@123',
-        redirect: './user_dashboard.html'
-    }, {
-        role: 'Administrator',
-        username: 'admin@example.com',
-        password: 'Admin@123',
-        redirect: './admin_dashboard.html'
-    }, {
-        role: 'Emergency Responder',
-        username: 'responder@example.com',
-        password: 'Responder@123',
-        redirect: './emergency_dashboard.html'
-    }, {
-        role: 'Broadcaster',
-        username: 'coordinator@example.com',
-        password: 'Coordinator@123',
-        redirect: './broadcast_tool.html'
-    }, {
-        role: 'Analyst',
-        username: 'analyst@example.com',
-        password: 'Analyst@123',
-        redirect: './disaster_map.html'
-    }, {
-        role: 'Moderator',
-        username: 'moderator@example.com',
-        password: 'Moderator@123',
-        redirect: './user_management.html'
-    }, {
-        role: 'Settings Admin',
-        username: 'settingsadmin@example.com',
-        password: 'Settings@123',
-        redirect: './admin_settings.html'
-    }];
-
-    // Build a lookup map for quick auth check
-    const credMap = new Map();
-    demoUsers.forEach(u => credMap.set(u.username.toLowerCase(), u));
-
-    // Populate credential table
-    const tbody = document.getElementById('credTbody');
-    const credCount = document.getElementById('credCount');
-    let filtered = [...demoUsers];
-
-    function renderTable(rows) {
-        tbody.innerHTML = '';
-        rows.forEach((u, idx) => {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-            <td>${u.role}</td>
-            <td><code>${u.username}</code></td>
-            <td><code>${u.password}</code></td>
-            <td><span class="badge-soft info">${u.redirect.replace('./','')}</span></td>
-            <td class="text-end">
-              <div class="btn-group btn-group-sm" role="group">
-                <button class="btn btn-outline-primary useCred" data-idx="${idx}"><i class="fa-solid fa-hand-point-right me-1"></i>Use</button>
-                <button class="btn btn-light copyCred" data-username="${u.username}" data-password="${u.password}" data-bs-toggle="tooltip" data-bs-title="Copy username & password"><i class="fa-regular fa-copy"></i></button>
-              </div>
-            </td>
-          `;
-            tbody.appendChild(tr);
-        });
-        credCount.textContent = `Showing ${rows.length} of ${demoUsers.length}`;
-    }
-
-    renderTable(filtered);
-
-    // Table filtering
-    const credSearch = document.getElementById('credSearch');
-    credSearch.addEventListener('input', () => {
-        const q = credSearch.value.toLowerCase();
-        filtered = demoUsers.filter(u =>
-            u.role.toLowerCase().includes(q) ||
-            u.username.toLowerCase().includes(q) ||
-            u.redirect.toLowerCase().includes(q)
-        );
-        renderTable(filtered);
-    });
-
-    // Sorting by role
-    let roleAsc = true;
-    document.getElementById('sortRole').addEventListener('click', () => {
-        filtered.sort((a, b) => roleAsc ? a.role.localeCompare(b.role) : b.role.localeCompare(a.role));
-        roleAsc = !roleAsc;
-        renderTable(filtered);
-    });
-
-    // Delegate actions for Use and Copy buttons
-    tbody.addEventListener('click', (e) => {
-        const useBtn = e.target.closest('.useCred');
-        const copyBtn = e.target.closest('.copyCred');
-        if (useBtn) {
-            const idx = parseInt(useBtn.getAttribute('data-idx'), 10);
-            const u = filtered[idx];
-            idInput.value = u.username;
-            pwdInput.value = u.password;
-            validateFields();
-            idInput.focus();
-            Swal.fire({
-                toast: true,
-                position: 'top-end',
-                icon: 'info',
-                title: 'Credentials filled',
-                timer: 1500,
-                showConfirmButton: false
-            });
-        }
-        if (copyBtn) {
-            const uname = copyBtn.getAttribute('data-username');
-            const pass = copyBtn.getAttribute('data-password');
-            navigator.clipboard.writeText(`${uname} | ${pass}`).then(() => {
-                Swal.fire({
-                    toast: true,
-                    position: 'top-end',
-                    icon: 'success',
-                    title: 'Copied to clipboard',
-                    timer: 1200,
-                    showConfirmButton: false
-                });
-            });
-        }
-    });
 
     // Password visibility
     toggleBtn.addEventListener('click', () => {
@@ -460,7 +265,7 @@
         Swal.fire({
             icon: 'info',
             title: 'Password Recovery',
-            html: '<p>For this demo, password recovery is simulated.</p><p>Please contact your institution admin or try a demo account below.</p>',
+            html: '<p>For this demo, password recovery is simulated.</p><p>Please contact your institution admin for assistance.</p>',
             confirmButtonText: 'Got it',
             confirmButtonColor: '#0000FF'
         });

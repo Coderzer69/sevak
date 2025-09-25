@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Management System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link href="style.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .feature-card {
+            transition: transform 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-shield-alt me-2"></i>
+                Disaster Management System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login_page.html">
+                            <i class="fas fa-sign-in-alt me-1"></i>Login
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">
+                        Disaster Management System
+                    </h1>
+                    <p class="lead mb-4">
+                        A comprehensive platform for emergency response, user management, and disaster preparedness. 
+                        Built with modern web technologies and AI-powered assistance.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="login_page.html" class="btn btn-primary btn-lg">
+                            <i class="fas fa-rocket me-2"></i>Get Started
+                        </a>
+                        <a href="emergency_dashboard.html" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-exclamation-triangle me-2"></i>Emergency Dashboard
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <i class="fas fa-shield-alt" style="font-size: 15rem; opacity: 0.3;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center mb-5">
+                    <h2 class="display-5 fw-bold mb-3">Key Features</h2>
+                    <p class="lead text-muted">Comprehensive disaster management tools for modern emergency response</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">User Management</h5>
+                            <p class="card-text">Role-based access control with admin, user, and student roles for comprehensive user administration.</p>
+                            <a href="user_management.html" class="btn btn-outline-primary">Manage Users</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="fas fa-broadcast-tower fa-3x text-danger mb-3"></i>
+                            <h5 class="card-title">Emergency Broadcasting</h5>
+                            <p class="card-text">Multi-channel emergency notifications via email, SMS, and push notifications for instant alerts.</p>
+                            <a href="broadcast_tool.html" class="btn btn-outline-danger">Broadcast Tool</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="fas fa-robot fa-3x text-success mb-3"></i>
+                            <h5 class="card-title">AI Chatbot</h5>
+                            <p class="card-text">AI-powered disaster assistance using Google Gemini for real-time emergency guidance and support.</p>
+                            <a href="chatbot_interface.html" class="btn btn-outline-success">Chat with AI</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="fas fa-map-marked-alt fa-3x text-warning mb-3"></i>
+                            <h5 class="card-title">Disaster Mapping</h5>
+                            <p class="card-text">Interactive disaster location mapping with real-time updates and geographical visualization.</p>
+                            <a href="disaster_map.html" class="btn btn-outline-warning">View Map</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="fas fa-heartbeat fa-3x text-info mb-3"></i>
+                            <h5 class="card-title">Safety Status</h5>
+                            <p class="card-text">Real-time safety status tracking and reporting for individuals and groups during emergencies.</p>
+                            <a href="safety_status.html" class="btn btn-outline-info">Check Status</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="fas fa-tachometer-alt fa-3x text-secondary mb-3"></i>
+                            <h5 class="card-title">Emergency Dashboard</h5>
+                            <p class="card-text">Comprehensive emergency monitoring dashboard with real-time alerts and system status.</p>
+                            <a href="emergency_dashboard.html" class="btn btn-outline-secondary">View Dashboard</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Access Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="display-5 fw-bold mb-4">Quick Access</h2>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <a href="login_page.html" class="btn btn-outline-primary w-100 py-3">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login / Register
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="admin_dashboard.html" class="btn btn-outline-success w-100 py-3">
+                                <i class="fas fa-cog me-2"></i>Admin Dashboard
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="user_dashboard.html" class="btn btn-outline-info w-100 py-3">
+                                <i class="fas fa-user me-2"></i>User Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="display-5 fw-bold mb-4">About This System</h2>
+                    <p class="lead">
+                        Built with modern web technologies including HTML5, CSS3, JavaScript, Supabase, and Firebase integration.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success me-2"></i>Secure user authentication</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Real-time emergency broadcasting</li>
+                        <li><i class="fas fa-check text-success me-2"></i>AI-powered disaster assistance</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Interactive disaster mapping</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Comprehensive admin controls</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <div class="p-3 border rounded">
+                                <i class="fab fa-html5 fa-2x text-danger"></i>
+                                <div class="small mt-2">HTML5</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border rounded">
+                                <i class="fab fa-css3-alt fa-2x text-primary"></i>
+                                <div class="small mt-2">CSS3</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border rounded">
+                                <i class="fab fa-js-square fa-2x text-warning"></i>
+                                <div class="small mt-2">JavaScript</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border rounded">
+                                <i class="fas fa-database fa-2x text-success"></i>
+                                <div class="small mt-2">Supabase</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- About Section -->
+                <div class="col-lg-4">
+                    <h5 class="mb-3">
+                        <i class="fas fa-shield-alt me-2 text-primary"></i>
+                        Disaster Management System
+                    </h5>
+                    <p class="text-muted mb-3">
+                        A comprehensive emergency response platform built with modern web technologies. 
+                        Providing real-time disaster management, user coordination, and AI-powered assistance.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-primary"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="#" class="text-primary"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="#" class="text-primary"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-primary"><i class="fas fa-envelope fa-lg"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="col-lg-2">
+                    <h6 class="mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="login_page.html" class="text-muted text-decoration-none">Login</a></li>
+                        <li class="mb-2"><a href="user_dashboard.html" class="text-muted text-decoration-none">User Dashboard</a></li>
+                        <li class="mb-2"><a href="admin_dashboard.html" class="text-muted text-decoration-none">Admin Panel</a></li>
+                        <li class="mb-2"><a href="emergency_dashboard.html" class="text-muted text-decoration-none">Emergency</a></li>
+                        <li class="mb-2"><a href="chatbot_interface.html" class="text-muted text-decoration-none">AI Assistant</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Features -->
+                <div class="col-lg-2">
+                    <h6 class="mb-3">Features</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="broadcast_tool.html" class="text-muted text-decoration-none">Broadcasting</a></li>
+                        <li class="mb-2"><a href="disaster_map.html" class="text-muted text-decoration-none">Disaster Maps</a></li>
+                        <li class="mb-2"><a href="safety_status.html" class="text-muted text-decoration-none">Safety Status</a></li>
+                        <li class="mb-2"><a href="user_management.html" class="text-muted text-decoration-none">User Management</a></li>
+                        <li class="mb-2"><a href="profile_setup.html" class="text-muted text-decoration-none">Profile Setup</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact & Support -->
+                <div class="col-lg-4">
+                    <h6 class="mb-3">Contact & Support</h6>
+                    <div class="mb-3">
+                        <i class="fas fa-phone me-2 text-primary"></i>
+                        <span class="text-muted">Emergency Hotline: +1 (555) 123-4567</span>
+                    </div>
+                    <div class="mb-3">
+                        <i class="fas fa-envelope me-2 text-primary"></i>
+                        <span class="text-muted">support@disastermgmt.com</span>
+                    </div>
+                    <div class="mb-3">
+                        <i class="fas fa-map-marker-alt me-2 text-primary"></i>
+                        <span class="text-muted">Emergency Response Center, City Hall</span>
+                    </div>
+                    <div class="alert alert-info alert-sm mt-3 mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <small>For immediate emergency assistance, call 911 or your local emergency services.</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer -->
+            <hr class="my-4 border-secondary">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 text-muted">
+                        &copy; 2024 Disaster Management System. All rights reserved.
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-muted">
+                        Built with <i class="fas fa-heart text-danger"></i> using HTML5, CSS3, JavaScript, Supabase & Firebase
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
