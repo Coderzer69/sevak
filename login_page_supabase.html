@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>Login - Disaster Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet"/>
+    <link href="login_page.css" rel="stylesheet"/>
+    <style>
+        :root { font-family: 'Poppins', var(--font-sans); }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="text-center mb-4">
+                <img alt="Logo" class="login-logo" src="https://dsaishared.blob.core.windows.net/uxcceleratecontainer/projects/68cee9cfd2b8dfc3b739505b/logos/logo_600b3cc6-083e-4e25-928a-3f997e2061d9.png"/>
+                <h2 class="login-title">Disaster Management</h2>
+                <p class="text-muted">Sign in to your account</p>
+            </div>
+
+            <form id="loginForm" novalidate>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                        <input type="password" class="form-control" id="password" required>
+                        <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="invalid-feedback">Please enter your password.</div>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                </div>
+
+                <div class="alert alert-danger d-none" id="errorAlert" role="alert">
+                    <i class="fa-solid fa-exclamation-triangle me-2"></i>
+                    <span id="errorMessage">Invalid credentials. Please try again.</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100" id="loginBtn">
+                    <span class="spinner-border spinner-border-sm me-2 d-none" id="btnSpinner" role="status"></span>
+                    <i class="fa-solid fa-right-to-bracket me-2"></i>
+                    Sign In
+                </button>
+            </form>
+
+            <div class="text-center mt-3">
+                <p class="mb-0">Don't have an account? <a href="./institution_registration.html" class="text-decoration-none">Register here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase config -->
+    <script src="./supabase-config.js"></script>
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.7/dist/sweetalert2.all.min.js"></script>
+
+    <script>
+        // Initialize Supabase
+        const { createClient } = supabase;
+        const supabaseClient = createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+
+        const form = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const rememberMe = document.getElementById('rememberMe');
+        const loginBtn = document.getElementById('loginBtn');
+        const btnSpinner = document.getElementById('btnSpinner');
+        const errorAlert = document.getElementById('errorAlert');
+        const errorMessage = document.getElementById('errorMessage');
+        const togglePassword = document.getElementById('togglePassword');
+
+        // Toggle password visibility
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            const icon = this.querySelector('i');
+            icon.classList.toggle('fa-eye');
+            icon.classList.toggle('fa-eye-slash');
+        });
+
+        // Form validation
+        function validateFields() {
+            let isValid = true;
+            
+            if (!emailInput.value.trim()) {
+                emailInput.classList.add('is-invalid');
+                isValid = false;
+            } else {
+                emailInput.classList.remove('is-invalid');
+            }
+            
+            if (!passwordInput.value.trim()) {
+                passwordInput.classList.add('is-invalid');
+                isValid = false;
+            } else {
+                passwordInput.classList.remove('is-invalid');
+            }
+            
+            return isValid;
+        }
+
+        // Set loading state
+        function setLoading(isLoading) {
+            [emailInput, passwordInput, rememberMe, loginBtn].forEach(el => el.disabled = isLoading);
+            btnSpinner.classList.toggle('d-none', !isLoading);
+            loginBtn.classList.toggle('disabled', isLoading);
+        }
+
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorAlert.classList.add('d-none');
+            
+            if (!validateFields()) {
+                errorMessage.textContent = 'Please fill in all required fields.';
+                errorAlert.classList.remove('d-none');
+                return;
+            }
+            
+            setLoading(true);
+            
+            try {
+                const { data, error } = await supabaseClient.auth.signInWithPassword({
+                    email: emailInput.value.trim(),
+                    password: passwordInput.value
+                });
+
+                if (error) throw error;
+
+                // Get user profile to check role
+                const { data: profile, error: profileError } = await supabaseClient
+                    .from('profiles')
+                    .select('role, name')
+                    .eq('id', data.user.id)
+                    .single();
+
+                if (profileError) {
+                    console.error('Profile error:', profileError);
+                    // Continue anyway, user might not have profile yet
+                }
+
+                // Determine redirect based on role
+                let redirect = './user_dashboard1.html';
+                if (profile && profile.role === 'admin') {
+                    redirect = './admin_dashboard.html';
+                }
+
+                // Show success message
+                await Swal.fire({
+                    icon: 'success',
+                    title: 'Login successful',
+                    text: 'Redirecting...',
+                    timer: 1000,
+                    showConfirmButton: false
+                });
+
+                // Redirect
+                window.location.href = redirect;
+
+            } catch (error) {
+                console.error('Login error:', error);
+                errorMessage.textContent = error.message || 'Invalid credentials. Please try again.';
+                errorAlert.classList.remove('d-none');
+                setLoading(false);
+            }
+        });
+
+        // Clear validation on input
+        [emailInput, passwordInput].forEach(input => {
+            input.addEventListener('input', () => {
+                input.classList.remove('is-invalid');
+                errorAlert.classList.add('d-none');
+            });
+        });
+    </script>
+</body>
+</html>

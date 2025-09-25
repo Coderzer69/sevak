@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Student Dashboard
+  </title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer" rel="stylesheet">
+  <link href="style.css" rel="stylesheet"/>
+  <link href="user_dashboard.css" rel="stylesheet"/>
+  <style>
+   :root { font-family: 'Poppins', var(--font-sans); }
+   .video-card img { aspect-ratio: 16 / 9; object-fit: cover; }
+   .video-responsive { overflow: hidden; padding-bottom: 56.25%; position: relative; height: 0; }
+   .video-responsive iframe { left: 0; top: 0; height: 100%; width: 100%; position: absolute; }
+  </style>
+ </head>
+ <body>
+ <!-- Supabase guard (allows embed inside admin dashboard) -->
+ <script src="./supabase-config.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ <script>
+  (async () => {
+    try {
+      const { createClient } = supabase;
+      const sb = createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+      const { data: { user }, error } = await sb.auth.getUser();
+      if (error || !user) { window.location.href = './login_page_supabase.html'; return; }
+      const { data: prof } = await sb.from('profiles').select('name, role').eq('id', user.id).single();
+      const isEmbedded = window.self !== window.top;
+      if (prof?.role === 'admin' && !isEmbedded) { window.location.href = './admin_dashboard.html'; return; }
+      const displayName = prof?.name || user.email || 'Student';
+      const nameEls = document.querySelectorAll('.js-student-name');
+      nameEls.forEach(el => el.textContent = displayName);
+      window.__sb = sb;
+    } catch (e) {
+      console.error('Supabase guard failed:', e);
+      window.location.href = './login_page_supabase.html';
+    }
+  })();
+ </script>
+
+ <div class="container-fluid py-3 py-md-4">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+   <h1 class="mb-0">Welcome, <span class="js-student-name">Student</span></h1>
+   <a class="btn btn-outline-primary btn-sm" href="./broadcast_tool.html"><i class="fa-solid fa-bullhorn me-1"></i> Broadcasts</a>
+  </div>
+
+  <div class="row g-3 g-md-4 mb-3">
+   <div class="col-12 col-lg-6">
+    <div class="card h-100">
+     <div class="card-header"><strong>Learn with AI Chatbot</strong></div>
+     <div class="card-body d-flex align-items-center justify-content-between">
+      <p class="mb-0 text-muted">Ask safety questions and learn protocols.</p>
+      <a class="btn btn-primary" href="./chatbot_interface.html"><i class="fa-solid fa-robot me-1"></i> Open</a>
+     </div>
+    </div>
+   </div>
+   <div class="col-12 col-lg-6">
+    <div class="card h-100">
+     <div class="card-header"><strong>View Disaster Map</strong></div>
+     <div class="card-body d-flex align-items-center justify-content-between">
+      <p class="mb-0 text-muted">Explore local risks like seismic zones.</p>
+      <a class="btn btn-primary" href="./disaster_map.html"><i class="fa-solid fa-map-location-dot me-1"></i> Open</a>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="row g-3 g-md-4 mb-3">
+   <div class="col-12 col-xl-7">
+    <div class="card h-100">
+     <div class="card-header"><strong>Recent Alerts Activity</strong></div>
+     <div class="card-body">
+      <div class="position-relative" style="min-height:180px">
+       <canvas id="studentAlertsChart" height="140"></canvas>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="col-12 col-xl-5">
+    <div class="card h-100">
+     <div class="card-header d-flex align-items-center justify-content-between">
+      <div class="mb-0"><strong>Latest Broadcasts</strong></div>
+      <a class="btn btn-sm btn-light" href="./broadcast_tool.html">View All</a>
+     </div>
+     <div class="card-body">
+      <ul class="list-group list-group-flush" id="studentAlertsList"></ul>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="card-header"><strong>Educational Videos</strong></div>
+   <div class="card-body">
+    <div class="row g-3">
+     <div class="col-12 col-md-6 col-lg-3">
+      <div class="card h-100 video-card">
+       <img src="https://picsum.photos/seed/earthquake/400/225" class="card-img-top" alt="Earthquake">
+       <div class="card-body d-flex flex-column">
+        <h6 class="card-title">Understanding Earthquakes</h6>
+        <p class="card-text small text-muted">Causes and safety tips.</p>
+        <button class="btn btn-outline-primary btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#videoModal" data-video-id="BLEPakj1YTY" data-video-title="How Earthquakes Work"><i class="fa-solid fa-play me-1"></i> Watch</button>
+       </div>
+      </div>
+     </div>
+     <div class="col-12 col-md-6 col-lg-3">
+      <div class="card h-100 video-card">
+       <img src="https://picsum.photos/seed/flood/400/225" class="card-img-top" alt="Flood">
+       <div class="card-body d-flex flex-column">
+        <h6 class="card-title">Flood Safety Awareness</h6>
+        <p class="card-text small text-muted">Prepare and survive.</p>
+        <button class="btn btn-outline-primary btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#videoModal" data-video-id="43M5mZuzHF8" data-video-title="Flood Safety"><i class="fa-solid fa-play me-1"></i> Watch</button>
+       </div>
+      </div>
+     </div>
+     <div class="col-12 col-md-6 col-lg-3">
+      <div class="card h-100 video-card">
+       <img src="https://picsum.photos/seed/cyclone/400/225" class="card-img-top" alt="Cyclone">
+       <div class="card-body d-flex flex-column">
+        <h6 class="card-title">Cyclone Preparedness</h6>
+        <p class="card-text small text-muted">Know and prepare.</p>
+        <button class="btn btn-outline-primary btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#videoModal" data-video-id="xHRbnuB9F1I" data-video-title="What is a Cyclone?"><i class="fa-solid fa-play me-1"></i> Watch</button>
+       </div>
+      </div>
+     </div>
+     <div class="col-12 col-md-6 col-lg-3">
+      <div class="card h-100 video-card">
+       <img src="https://picsum.photos/seed/landslide/400/225" class="card-img-top" alt="Landslide">
+       <div class="card-body d-flex flex-column">
+        <h6 class="card-title">Landslide Safety Measures</h6>
+        <p class="card-text small text-muted">Recognize the warning signs.</p>
+        <button class="btn btn-outline-primary btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#videoModal" data-video-id="9j_StYqR_Pg" data-video-title="Landslide Safety"><i class="fa-solid fa-play me-1"></i> Watch</button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- Modal for videos -->
+ <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+   <div class="modal-content">
+    <div class="modal-header">
+     <h5 class="modal-title" id="videoModalLabel">Educational Video</h5>
+     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+    <div class="modal-body p-0">
+     <div class="video-responsive" id="video-container"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.7/dist/sweetalert2.all.min.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+ <script>
+ // Simple alerts list
+ (function(){
+  const list = document.getElementById('studentAlertsList');
+  if (!list) return;
+  const data = [
+    { sender: 'School Administration', message: 'Evacuation drill tomorrow 10:00 AM.', ts: Date.now()-5*60*1000 },
+    { sender: 'Counseling Dept.', message: 'Debrief sessions in Room 204 (1-3 PM).', ts: Date.now()-2*60*60*1000 },
+    { sender: 'Facilities', message: 'North exit under maintenance this week.', ts: Date.now()-28*60*60*1000 }
+  ];
+  const fmt = (t)=>{ const d=Math.floor((Date.now()-t)/60000); if (d<1) return 'just now'; if (d<60) return d+' minutes ago'; const h=Math.floor(d/60); if(h<24) return h+' hours ago'; return Math.floor(h/24)+' days ago'; };
+  data.forEach(it=>{
+    const li=document.createElement('li');
+    li.className='list-group-item px-0';
+    li.innerHTML=`<div class="d-flex align-items-start gap-2">
+      <div class="mt-1"><i class="fa-solid fa-bullhorn text-primary"></i></div>
+      <div class="flex-grow-1">
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="fw-semibold">${it.sender}</div>
+          <small class="text-muted">${fmt(it.ts)}</small>
+        </div>
+        <div class="text-muted">${it.message}</div>
+      </div>
+    </div>`;
+    list.appendChild(li);
+  });
+ })();
+
+ // Chart
+ (function(){
+  const ctx = document.getElementById('studentAlertsChart');
+  if (!ctx) return;
+  const labels = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const values = labels.map(()=>Math.floor(Math.random()*8));
+  new Chart(ctx, { type:'line', data:{ labels, datasets:[{ label:'Alerts', data: values, borderColor:'#00F', backgroundColor:'rgba(0,0,255,0.08)', fill:true, tension:0.35, pointRadius:3 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } } } });
+ })();
+
+ // Video modal
+ (function(){
+  const videoModal = document.getElementById('videoModal');
+  const videoContainer = document.getElementById('video-container');
+  if (!videoModal) return;
+  videoModal.addEventListener('show.bs.modal', function (event) {
+    const button = event.relatedTarget;
+    const videoId = button.getAttribute('data-video-id');
+    const videoTitle = button.getAttribute('data-video-title');
+    document.getElementById('videoModalLabel').textContent = videoTitle || 'Educational Video';
+    videoContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  });
+  videoModal.addEventListener('hidden.bs.modal', function () { videoContainer.innerHTML = ''; });
+ })();
+ </script>
+ </body>
+ </html>
+
+
